@@ -10,8 +10,12 @@ st.set_page_config(page_title="Fraud Detection System", layout="wide")
 model = joblib.load("fraud_model.pkl")
 
 # Load datasets
-normal_df = pd.read_csv("normal.csv")
-fraud_df = pd.read_csv("fraud.csv")
+import os
+
+BASE_DIR = os.path.dirname(__file__)
+
+normal_df = pd.read_csv(os.path.join(BASE_DIR, "normal_small.csv"))
+fraud_df = pd.read_csv(os.path.join(BASE_DIR, "fraud_small.csv"))
 
 features = normal_df.columns.tolist()
 
